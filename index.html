@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Khan — Portfolio</title>
+<style>
+  :root {
+    --bg: #0f1720;
+    --bg-alt: #16212c;
+    --card: #1c2833;
+    --text: #e8edf2;
+    --text-dim: #9fb0bd;
+    --accent: #d9a441;
+    --border: #2a3844;
+    --radius: 6px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: "Courier New", ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(15, 23, 32, 0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+
+  nav {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+  .nav-links a { color: var(--text-dim); }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 70px;
+  }
+  .hero .eyebrow {
+    color: var(--accent);
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    max-width: 560px;
+    margin-bottom: 28px;
+  }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #16212c;
+  }
+  .btn-primary:hover { text-decoration: none; opacity: 0.9; }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-secondary:hover { text-decoration: none; border-color: var(--accent); }
+
+  /* Section shared */
+  section { padding: 60px 0; border-top: 1px solid var(--border); }
+  section h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  /* About */
+  #about p { color: var(--text-dim); max-width: 620px; }
+
+  /* Projects */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .project-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .project-card p { color: var(--text-dim); font-size: 0.92rem; margin-bottom: 14px; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag {
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .project-links { font-size: 0.85rem; display: flex; gap: 14px; }
+
+  /* Skills */
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-pill {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+  }
+
+  /* Contact */
+  #contact p { color: var(--text-dim); margin-bottom: 20px; }
+  .contact-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+
+  footer {
+    padding: 30px 0;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .nav-links { gap: 14px; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">your<span>name</span>.dev</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <div class="eyebrow">// hello world</div>
+    <h1>Ibrahim Khan</h1>
+    <p>A short line about who you are and what you build — e.g. "Web developer focused on clean, fast front ends and practical back-end systems."</p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Write two or three sentences about your background, what you're currently learning or
+      studying, and what kind of work you're looking for. Keep it conversational — this is
+      the part visitors read to decide if they want to keep scrolling.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <h3>Project One</h3>
+        <p>One or two sentences describing what it does and the problem it solves.</p>
+        <div class="tag-row">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+        </div>
+        <div class="project-links">
+          <a href="#">Live Demo</a>
+          <a href="#">Source Code</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Project Two</h3>
+        <p>One or two sentences describing what it does and the problem it solves.</p>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span>
+          <span class="tag">API</span>
+        </div>
+        <div class="project-links">
+          <a href="#">Live Demo</a>
+          <a href="#">Source Code</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Project Three</h3>
+        <p>One or two sentences describing what it does and the problem it solves.</p>
+        <div class="tag-row">
+          <span class="tag">HTML/CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="#">Live Demo</a>
+          <a href="#">Source Code</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <span class="skill-pill">HTML</span>
+      <span class="skill-pill">CSS</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">React</span>
+      <span class="skill-pill">Node.js</span>
+      <span class="skill-pill">Git</span>
+      <span class="skill-pill">SQL</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Interested in working together, or just want to say hi? Reach out below.</p>
+    <div class="contact-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © <span id="year"></span> Ibrahim Khan. Built with HTML &amp; CSS.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
